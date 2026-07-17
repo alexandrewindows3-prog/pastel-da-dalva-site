@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pastel da Dalva - Pastéis e Pizzas Artesanais</title>
+<meta name="description" content="Pastel da Dalva - os melhores pastéis e pizzas da região. Peça já pelo WhatsApp com entrega rápida e cálculo automático de frete.">
+<meta name="theme-color" content="#D32F2F">
+<meta property="og:title" content="Pastel da Dalva">
+<meta property="og:description" content="Pastéis e pizzas artesanais com entrega rápida">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥟</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --red:#D32F2F;
+  --orange:#F57C00;
+  --yellow:#FFC107;
+  --bg:#fdfaf7;
+  --card-bg:#ffffff;
+  --text:#2b2b2b;
+  --text-light:#6b6b6b;
+  --border:#eee2da;
+  --shadow:0 4px 14px rgba(0,0,0,.08);
+  --radius:16px;
+  --header-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#171313;
+  --card-bg:#241f1f;
+  --text:#f2ece7;
+  --text-light:#c2b7ae;
+  --border:#3a312d;
+  --shadow:0 4px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  max-width:600px;
+  margin:0 auto;
+  min-height:100vh;
+  position:relative;
+  padding-bottom:90px;
+  transition:background .3s,color .3s;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;}
+img,svg{display:block;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:4px;}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  color:#fff;
+  padding:10px 14px;
+  box-shadow:var(--shadow);
+}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.logo{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.header-actions{display:flex;align-items:center;gap:10px;}
+.status-badge{
+  font-size:.68rem;font-weight:600;padding:4px 9px;border-radius:20px;
+  background:rgba(255,255,255,.22);display:flex;align-items:center;gap:5px;
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#4caf50;}
+.status-badge.closed .status-dot{background:#e53935;}
+.theme-toggle{
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;
+}
+.search-wrap{margin-top:10px;position:relative;}
+.search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-light);}
+#searchInput{
+  width:100%;padding:10px 14px 10px 38px;border-radius:24px;border:none;
+  font-family:inherit;font-size:.9rem;background:#fff;color:#333;
+}
+#searchInput:focus{outline:2px solid var(--yellow);}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:26px 16px 20px;text-align:center;
+  background:linear-gradient(180deg,rgba(211,47,47,.08),transparent);
+}
+.hero h1{font-size:1.5rem;font-weight:800;margin-bottom:6px;}
+.hero p{color:var(--text-light);font-size:.88rem;margin-bottom:16px;}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn{
+  padding:11px 20px;border-radius:24px;font-weight:600;font-size:.85rem;
+  display:inline-flex;align-items:center;gap:7px;transition:transform .15s,opacity .15s;
+}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:var(--red);color:#fff;}
+.btn-whats{background:#25D366;color:#fff;}
+.btn-outline{background:transparent;border:2px solid var(--red);color:var(--red);}
+
+/* ---------- TABS ---------- */
+.tabs{
+  display:flex;gap:8px;padding:0 16px;margin-top:6px;position:sticky;top:var(--header-h);z-index:90;
+  background:var(--bg);padding-top:8px;padding-bottom:8px;
+}
+.tab-btn{
+  flex:1;padding:10px 8px;border-radius:12px;background:var(--card-bg);
+  font-weight:600;font-size:.85rem;color:var(--text-light);border:1px solid var(--border);
+}
+.tab-btn.active{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* ---------- PRODUCT GRID ---------- */
+.section-title{padding:14px 16px 6px;font-weight:700;font-size:1rem;color:var(--text);}
+.grid{padding:6px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.card{
+  background:var(--card-bg);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;border:1px solid var(--border);
+}
+.card .icon{font-size:2rem;margin-bottom:6px;}
+.card h3{font-size:.88rem;font-weight:600;margin-bottom:4px;line-height:1.2;}
+.card p{font-size:.72rem;color:var(--text-light);flex:1;margin-bottom:8px;line-height:1.3;}
+.card .price{font-weight:700;color:var(--red);font-size:.95rem;margin-bottom:8px;}
+.card .add-btn{
+  background:var(--orange);color:#fff;padding:8px;border-radius:10px;font-size:.78rem;
+  font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+}
+.card.pizza-card{grid-column:span 2;flex-direction:row;align-items:center;gap:12px;}
+.card.pizza-card .icon{font-size:2.2rem;margin-bottom:0;}
+.card.pizza-card .info{flex:1;}
+.card.pizza-card .price{font-size:.82rem;}
+.card.pizza-card .add-btn{width:auto;padding:8px 14px;}
+.empty-state{padding:40px 16px;text-align:center;color:var(--text-light);}
+.empty-state i{font-size:2.4rem;margin-bottom:10px;color:var(--orange);}
+
+/* ---------- MINI CART ---------- */
+.mini-cart{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 28px);max-width:572px;background:var(--red);color:#fff;
+  border-radius:16px;padding:13px 18px;display:none;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 20px rgba(211,47,47,.4);z-index:95;
+}
+.mini-cart.show{display:flex;}
+.mini-cart .info{display:flex;align-items:center;gap:10px;}
+.mini-cart .badge{
+  background:#fff;color:var(--red);width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;
+}
+.mini-cart .total{font-weight:700;}
+.mini-cart .view-btn{background:#fff;color:var(--red);padding:8px 16px;border-radius:12px;font-weight:700;font-size:.82rem;}
+
+/* ---------- MODAL / SHEET ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:none;
+  align-items:flex-end;justify-content:center;
+}
+.overlay.show{display:flex;}
+.sheet{
+  background:var(--bg);width:100%;max-width:600px;max-height:88vh;border-radius:20px 20px 0 0;
+  overflow-y:auto;animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.sheet-header{
+  display:flex;align-items:center;justify-content:space-between;padding:16px 18px;
+  border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:2;
+}
+.sheet-header h2{font-size:1.05rem;font-weight:700;}
+.close-btn{
+  width:32px;height:32px;border-radius:50%;background:var(--card-bg);display:flex;
+  align-items:center;justify-content:center;color:var(--text);border:1px solid var(--border);
+}
+.sheet-body{padding:16px 18px 100px;}
+
+/* pizza modal */
+.size-options,.flavor-options{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.opt-row{
+  display:flex;align-items:center;justify-content:space-between;padding:11px 14px;
+  border:2px solid var(--border);border-radius:12px;background:var(--card-bg);font-size:.85rem;
+}
+.opt-row.selected{border-color:var(--red);background:rgba(211,47,47,.06);}
+.opt-row .opt-label{font-weight:600;}
+.opt-row .opt-sub{font-size:.72rem;color:var(--text-light);}
+.flavor-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--border);border-radius:12px;margin-bottom:8px;}
+.flavor-row.selected{border-color:var(--orange);background:rgba(245,124,0,.07);}
+.flavor-row input{width:18px;height:18px;accent-color:var(--red);}
+.flavor-row .fname{flex:1;font-size:.85rem;font-weight:500;}
+.flavor-row .fprice{font-size:.78rem;color:var(--text-light);}
+textarea,input[type=text],input[type=tel]{
+  width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card-bg);color:var(--text);font-family:inherit;font-size:.85rem;
+}
+textarea{resize:vertical;min-height:70px;}
+label{display:block;font-size:.78rem;font-weight:600;margin-bottom:5px;color:var(--text-light);}
+.field{margin-bottom:12px;}
+.fixed-bottom-btn{
+  position:sticky;bottom:0;background:var(--bg);padding:12px 18px 16px;border-top:1px solid var(--border);
+}
+.big-btn{
+  width:100%;padding:14px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;
+  font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.big-btn:disabled{opacity:.45;pointer-events:none;}
+
+/* ---------- CHECKOUT ---------- */
+.checkout-steps{display:flex;gap:6px;padding:0 18px 12px;}
+.step-dot{flex:1;height:4px;border-radius:4px;background:var(--border);}
+.step-dot.active{background:var(--red);}
+.cart-item-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.cart-item-row .ci-icon{font-size:1.6rem;}
+.cart-item-row .ci-info{flex:1;}
+.cart-item-row .ci-name{font-size:.85rem;font-weight:600;}
+.cart-item-row .ci-sub{font-size:.72rem;color:var(--text-light);}
+.qty-ctrl{display:flex;align-items:center;gap:8px;}
+.qty-ctrl button{
+  width:26px;height:26px;border-radius:8px;background:var(--card-bg);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.qty-ctrl span{min-width:16px;text-align:center;font-weight:600;font-size:.85rem;}
+.ci-subtotal{font-weight:700;font-size:.85rem;min-width:56px;text-align:right;}
+.summary-row{display:flex;justify-content:space-between;font-size:.85rem;padding:5px 0;}
+.summary-row.total{font-weight:800;font-size:1rem;border-top:1px solid var(--border);margin-top:8px;padding-top:10px;}
+.delivery-choice{display:flex;gap:10px;margin-bottom:14px;}
+.delivery-choice .opt{
+  flex:1;padding:14px 10px;border-radius:12px;border:2px solid var(--border);text-align:center;
+  background:var(--card-bg);
+}
+.delivery-choice .opt.selected{border-color:var(--red);background:rgba(211,47,47,.06);}
+.delivery-choice .opt i{font-size:1.3rem;margin-bottom:6px;color:var(--orange);}
+.delivery-choice .opt .lbl{font-size:.8rem;font-weight:600;}
+.locate-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px;
+  border-radius:10px;background:rgba(245,124,0,.1);color:var(--orange);font-weight:600;font-size:.8rem;margin-bottom:12px;
+}
+.fee-info{font-size:.76rem;color:var(--text-light);margin-top:4px;}
+.pay-option{
+  display:flex;align-items:center;gap:12px;padding:13px;border:2px solid var(--border);
+  border-radius:12px;margin-bottom:10px;background:var(--card-bg);
+}
+.pay-option.selected{border-color:var(--red);background:rgba(211,47,47,.06);}
+.pay-option i{font-size:1.2rem;color:var(--red);width:22px;text-align:center;}
+.pay-option .pname{font-weight:600;font-size:.85rem;}
+.pay-option .psub{font-size:.72rem;color:var(--text-light);}
+.pix-box{
+  background:var(--card-bg);border:2px dashed var(--orange);border-radius:14px;padding:18px;
+  text-align:center;margin-bottom:16px;
+}
+.pix-box .pix-key{font-size:1.05rem;font-weight:800;color:var(--red);margin:8px 0;}
+.copy-btn{
+  background:var(--yellow);color:#4a3400;padding:9px 16px;border-radius:10px;font-weight:700;
+  font-size:.8rem;display:inline-flex;align-items:center;gap:7px;
+}
+.send-btns{display:flex;flex-direction:column;gap:10px;}
+.send-btns .btn{width:100%;justify-content:center;padding:13px;font-size:.88rem;}
+.btn-telegram{background:#0088cc;color:#fff;}
+
+/* ---------- ORDER STATUS ---------- */
+.status-screen{text-align:center;padding:20px 6px;}
+.status-screen .big-check{font-size:3rem;color:#4caf50;margin-bottom:10px;}
+.status-screen h2{font-size:1.15rem;margin-bottom:4px;}
+.status-screen .order-num{color:var(--text-light);font-size:.85rem;margin-bottom:20px;}
+.progress-track{display:flex;justify-content:space-between;position:relative;margin:24px 10px 30px;}
+.progress-track::before{
+  content:'';position:absolute;top:14px;left:0;right:0;height:3px;background:var(--border);z-index:0;
+}
+.progress-track .p-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
+.progress-track .p-dot{
+  width:28px;height:28px;border-radius:50%;background:var(--border);color:var(--text-light);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;
+}
+.progress-track .p-step.done .p-dot{background:#4caf50;color:#fff;}
+.progress-track .p-step span:last-child{font-size:.65rem;color:var(--text-light);text-align:center;}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:var(--card-bg);border-top:1px solid var(--border);padding:24px 18px 100px;margin-top:20px;
+}
+footer h3{font-size:.95rem;margin-bottom:12px;}
+.contact-row{display:flex;align-items:center;gap:10px;font-size:.82rem;padding:6px 0;color:var(--text-light);}
+.contact-row i{width:20px;color:var(--red);}
+.social-row{display:flex;gap:12px;margin-top:14px;}
+.social-row a{
+  width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.footer-note{margin-top:16px;font-size:.7rem;color:var(--text-light);text-align:center;}
+.toast{
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#222;color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:.8rem;z-index:400;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">🥟 Pastel da Dalva</div>
+    <div class="header-actions">
+      <div class="status-badge" id="statusBadge"><span class="status-dot"></span><span id="statusText">Aberto</span></div>
+      <button class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Buscar pastéis ou pizzas...">
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Os melhores pastéis<br>e pizzas da região 🔥</h1>
+  <p>Feitos na hora, com ingredientes fresquinhos. Peça já!</p>
+  <div class="hero-btns">
+    <a href="#cardapio" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Ver Cardápio</a>
+    <a href="https://wa.me/5571987329432" target="_blank" class="btn btn-whats"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</section>
+
+<div class="tabs" id="cardapio">
+  <button class="tab-btn active" data-tab="pasteis">🥟 Pastéis</button>
+  <button class="tab-btn" data-tab="pizzas">🍕 Pizzas</button>
+</div>
+
+<div id="productArea"></div>
+
+<footer>
+  <h3>Fale Conosco</h3>
+  <div class="contact-row"><i class="fa-brands fa-whatsapp"></i> WhatsApp: (71) 98732-9432</div>
+  <div class="contact-row"><i class="fa-solid fa-phone"></i> Telefone: (71) 99656-4387</div>
+  <div class="contact-row"><i class="fa-solid fa-qrcode"></i> PIX: 71 98732-9432</div>
+  <div class="social-row">
+    <a href="https://wa.me/5571987329432" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://t.me/Alexandre_tech" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+    <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+  </div>
+  <div class="footer-note">© 2026 Pastel da Dalva - Todos os direitos reservados</div>
+</footer>
+
+<div class="mini-cart" id="miniCart">
+  <div class="info">
+    <span class="badge" id="cartCount">0</span>
+    <span class="total">R$ <span id="cartTotal">0,00</span></span>
+  </div>
+  <button class="view-btn" id="viewCartBtn">Ver Carrinho</button>
+</div>
+
+<!-- PIZZA MODAL -->
+<div class="overlay" id="pizzaOverlay">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2 id="pizzaModalTitle">Monte sua Pizza</h2>
+      <button class="close-btn" id="closePizzaModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="sheet-body">
+      <label>1. Escolha o Tamanho</label>
+      <div class="size-options" id="sizeOptions"></div>
+      <label id="flavorLabel">2. Escolha o(s) Sabor(es)</label>
+      <div class="flavor-options" id="flavorOptions"></div>
+      <div class="field">
+        <label>Observações (opcional)</label>
+        <textarea id="pizzaNotes" placeholder="Ex: sem cebola, borda recheada..."></textarea>
+      </div>
+    </div>
+    <div class="fixed-bottom-btn">
+      <button class="big-btn" id="addPizzaBtn" disabled><i class="fa-solid fa-cart-plus"></i> Adicionar - R$ 0,00</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="checkoutOverlay">
+  <div class="sheet">
+    <div class="sheet-header">
+      <h2 id="checkoutTitle">Seu Carrinho</h2>
+      <button class="close-btn" id="closeCheckoutModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="checkout-steps" id="checkoutSteps">
+      <div class="step-dot active" data-step="0"></div>
+      <div class="step-dot" data-step="1"></div>
+      <div class="step-dot" data-step="2"></div>
+      <div class="step-dot" data-step="3"></div>
+    </div>
+    <div class="sheet-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================================================================
+   PASTEL DA DALVA - SITE PÚBLICO
+   HTML5 + CSS3 + JS Vanilla - sem dependências de build
+   ======================================================================== */
+
+/* ---------------- DATA: PASTÉIS ---------------- */
+const PASTEIS = [
+  {id:'p1', name:'Queijo', desc:'Queijo derretido tradicional', price:12, icon:'🧀'},
+  {id:'p2', name:'Misto', desc:'Presunto e queijo', price:13, icon:'🥪'},
+  {id:'p3', name:'Carne', desc:'Carne moída temperada', price:13, icon:'🥩'},
+  {id:'p4', name:'Frango', desc:'Frango desfiado temperado', price:13, icon:'🍗'},
+  {id:'p5', name:'Queijo c/ Frango', desc:'Queijo e frango desfiado', price:15, icon:'🧀'},
+  {id:'p6', name:'Queijo c/ Calabresa', desc:'Queijo e calabresa fatiada', price:14, icon:'🌭'},
+  {id:'p7', name:'Queijo c/ Carne', desc:'Queijo e carne moída', price:15, icon:'🧀'},
+  {id:'p8', name:'Picante', desc:'Carne, calabresa e pimenta', price:14, icon:'🌶️'},
+  {id:'p9', name:'Queijo c/ Camarão', desc:'Queijo e camarão temperado', price:22, icon:'🍤'},
+  {id:'p10', name:'Da Casa', desc:'Carne, queijo, presunto e frango', price:16, icon:'⭐'},
+  {id:'p11', name:'Queijo c/ Goiabada', desc:'Queijo derretido com goiabada', price:13, icon:'🍮'},
+  {id:'p12', name:'Mini Pastel', desc:'Porção de mini pastéis', price:6, icon:'🥟'}
+];
+
+/* ---------------- DATA: PIZZAS ----------------
+   prices: {P,M,G,F} */
+const PIZZAS = [
+  {id:'z1', name:'Mussarela', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z2', name:'Marguerita', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z3', name:'Calabresa', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z4', name:'Presunto', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z5', name:'Frango', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z6', name:'Carne', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z7', name:'Milho Verde', group:'Tradicionais', prices:{P:28,M:35,G:40,F:50}, icon:'🍕'},
+  {id:'z8', name:'Portuguesa', group:'Especiais', prices:{P:30,M:36,G:44,F:55}, icon:'🍕'},
+  {id:'z9', name:'Frango c/ Catupiry', group:'Especiais', prices:{P:30,M:36,G:44,F:55}, icon:'🍕'},
+  {id:'z10', name:'Atum', group:'Especiais', prices:{P:30,M:36,G:44,F:55}, icon:'🍕'},
+  {id:'z11', name:'Bacon', group:'Especiais', prices:{P:30,M:36,G:44,F:55}, icon:'🍕'},
+  {id:'z12', name:'Lombinho', group:'Especiais', prices:{P:30,M:36,G:44,F:55}, icon:'🍕'},
+  {id:'z13', name:'Da Casa', group:'Especiais', prices:{P:30,M:36,G:44,F:55}, icon:'⭐'},
+  {id:'z14', name:'Camarão', group:'Camarão', prices:{P:35,M:50,G:60,F:65}, icon:'🍤'},
+  {id:'z15', name:'Romeu e Julieta', group:'Doce', prices:{P:25,M:33,G:35,F:47}, icon:'🍓'}
+];
+
+const SIZE_INFO = {
+  P:{label:'Pequena', sub:'6 fatias · até 2 sabores', maxFlavors:2},
+  M:{label:'Média', sub:'8 fatias · até 2 sabores', maxFlavors:2},
+  G:{label:'Grande', sub:'10 fatias · até 2 sabores', maxFlavors:2},
+  F:{label:'Família', sub:'12 fatias · até 3 sabores', maxFlavors:3}
+};
+
+const STORE_REF_POINT = {lat:-12.9714, lng:-38.5124};
+const WHATSAPP_NUMBER = '5571987329432';
+const TELEGRAM_USER = 'Alexandre_tech';
+const PIX_KEY = '71 98732-9432';
+
+/* ---------------- STATE ---------------- */
+let cart = [];
+let currentTab = 'pasteis';
+let checkoutStep = 0;
+let pizzaBuilder = {size:null, flavors:[], notes:''};
+let deliveryFee = 0;
+let deliveryType = 'pickup'; // pickup | delivery
+let paymentMethod = null;
+let orderNumber = null;
+
+/* ---------------- THEME ---------------- */
+function initTheme(){
+  const saved = localStorage.getItem('pd_theme');
+  if(saved === 'dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeToggle').innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+}
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if(isDark){
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('pd_theme','light');
+    document.getElementById('themeToggle').innerHTML = '<i class="fa-solid fa-moon"></i>';
+  } else {
+    document.documentElement.setAttribute('data-theme','dark');
+    localStorage.setItem('pd_theme','dark');
+    document.getElementById('themeToggle').innerHTML = '<i class="fa-solid fa-sun"></i>';
+  }
+});
+
+/* ---------------- OPEN/CLOSED STATUS ---------------- */
+function updateStoreStatus(){
+  const now = new Date();
+  const hour = now.getHours() + now.getMinutes()/60;
+  const isOpen = hour >= 10 && hour < 22;
+  const badge = document.getElementById('statusBadge');
+  const text = document.getElementById('statusText');
+  if(isOpen){
+    badge.classList.remove('closed');
+    text.textContent = 'Aberto';
+  } else {
+    badge.classList.add('closed');
+    text.textContent = 'Fechado';
+  }
+  return isOpen;
+}
+
+/* ---------------- RENDER PRODUCTS ---------------- */
+function money(v){
+  return v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function renderProducts(filter=''){
+  const area = document.getElementById('productArea');
+  const term = filter.trim().toLowerCase();
+  let html = '';
+
+  if(currentTab === 'pasteis'){
+    const items = PASTEIS.filter(p => p.name.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term));
+    html += '<div class="section-title">Nossos Pastéis</div><div class="grid">';
+    if(items.length === 0){
+      html += '</div><div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i><p>Nenhum pastel encontrado</p></div>';
+    } else {
+      items.forEach(p => {
+        html += `<div class="card">
+          <div class="icon">${p.icon}</div>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="price">R$ ${money(p.price)}</div>
+          <button class="add-btn" onclick="addPastelToCart('${p.id}')"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>`;
+      });
+      html += '</div>';
+    }
+  } else {
+    const items = PIZZAS.filter(p => p.name.toLowerCase().includes(term) || p.group.toLowerCase().includes(term));
+    html += '<div class="section-title">Nossas Pizzas</div><div class="grid">';
+    if(items.length === 0){
+      html += '</div><div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i><p>Nenhuma pizza encontrada</p></div>';
+    } else {
+      items.forEach(p => {
+        html += `<div class="card pizza-card">
+          <div class="icon">${p.icon}</div>
+          <div class="info">
+            <h3>${p.name}</h3>
+            <p>${p.group} · a partir de R$ ${money(p.prices.P)}</p>
+          </div>
+          <button class="add-btn" onclick="openPizzaModal('${p.id}')"><i class="fa-solid fa-plus"></i> Montar</button>
+        </div>`;
+      });
+      html += '</div>';
+    }
+  }
+  area.innerHTML = html;
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    renderProducts(document.getElementById('searchInput').value);
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  renderProducts(e.target.value);
+});
+
+/* ---------------- CART ---------------- */
+function addPastelToCart(id){
+  const p = PASTEIS.find(x => x.id === id);
+  const existing = cart.find(c => c.type === 'pastel' && c.refId === id);
+  if(existing){ existing.qty++; }
+  else{
+    cart.push({
+      uid: Date.now()+Math.random(),
+      type:'pastel', refId:id, name:p.name, icon:p.icon,
+      price:p.price, qty:1, notes:''
+    });
+  }
+  updateCartUI();
+  showToast(`${p.name} adicionado ao carrinho!`);
+}
+
+function updateCartUI(){
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  const total = cart.reduce((s,i) => s+i.qty*i.price, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = money(total);
+  document.getElementById('miniCart').classList.toggle('show', count > 0);
+}
+
+function cartSubtotal(){
+  return cart.reduce((s,i) => s+i.qty*i.price, 0);
+}
+
+/* ---------------- PIZZA MODAL ---------------- */
+let currentPizzaRef = null;
+function openPizzaModal(id){
+  currentPizzaRef = PIZZAS.find(p => p.id === id);
+  pizzaBuilder = {size:null, flavors:[currentPizzaRef.id], notes:''};
+  document.getElementById('pizzaModalTitle').textContent = `Pizza ${currentPizzaRef.name}`;
+  renderSizeOptions();
+  renderFlavorOptions();
+  updatePizzaAddBtn();
+  document.getElementById('pizzaOverlay').classList.add('show');
+}
+document.getElementById('closePizzaModal').addEventListener('click', () => {
+  document.getElementById('pizzaOverlay').classList.remove('show');
+});
+
+function renderSizeOptions(){
+  const el = document.getElementById('sizeOptions');
+  el.innerHTML = Object.keys(SIZE_INFO).map(key => {
+    const info = SIZE_INFO[key];
+    const price = currentPizzaRef.prices[key];
+    return `<div class="opt-row ${pizzaBuilder.size===key?'selected':''}" onclick="selectSize('${key}')">
+      <div><div class="opt-label">${info.label}</div><div class="opt-sub">${info.sub}</div></div>
+      <div class="opt-label">R$ ${money(price)}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectSize(key){
+  pizzaBuilder.size = key;
+  const max = SIZE_INFO[key].maxFlavors;
+  if(pizzaBuilder.flavors.length > max){
+    pizzaBuilder.flavors = pizzaBuilder.flavors.slice(0, max);
+  }
+  renderSizeOptions();
+  renderFlavorOptions();
+  updatePizzaAddBtn();
+}
+
+function renderFlavorOptions(){
+  const el = document.getElementById('flavorOptions');
+  const label = document.getElementById('flavorLabel');
+  const max = pizzaBuilder.size ? SIZE_INFO[pizzaBuilder.size].maxFlavors : 2;
+  label.textContent = `2. Escolha o(s) Sabor(es) (até ${max})`;
+  el.innerHTML = PIZZAS.map(p => {
+    const checked = pizzaBuilder.flavors.includes(p.id);
+    const priceAtSize = pizzaBuilder.size ? p.prices[pizzaBuilder.size] : p.prices.P;
+    return `<label class="flavor-row ${checked?'selected':''}">
+      <input type="checkbox" ${checked?'checked':''} onchange="toggleFlavor('${p.id}')">
+      <span class="fname">${p.icon} ${p.name}</span>
+      <span class="fprice">R$ ${money(priceAtSize)}</span>
+    </label>`;
+  }).join('');
+}
+
+function toggleFlavor(id){
+  const max = pizzaBuilder.size ? SIZE_INFO[pizzaBuilder.size].maxFlavors : 2;
+  const idx = pizzaBuilder.flavors.indexOf(id);
+  if(idx >= 0){
+    pizzaBuilder.flavors.splice(idx,1);
+  } else {
+    if(pizzaBuilder.flavors.length >= max){
+      showToast(`Máximo de ${max} sabores para este tamanho`);
+      return;
+    }
+    pizzaBuilder.flavors.push(id);
+  }
+  renderFlavorOptions();
+  updatePizzaAddBtn();
+}
+
+function calcPizzaPrice(){
+  if(!pizzaBuilder.size || pizzaBuilder.flavors.length === 0) return 0;
+  const prices = pizzaBuilder.flavors.map(fid => {
+    const p = PIZZAS.find(x => x.id === fid);
+    return p.prices[pizzaBuilder.size];
+  });
+  return Math.max(...prices);
+}
+
+function updatePizzaAddBtn(){
+  const btn = document.getElementById('addPizzaBtn');
+  const valid = pizzaBuilder.size && pizzaBuilder.flavors.length > 0;
+  const price = calcPizzaPrice();
+  btn.disabled = !valid;
+  btn.innerHTML = `<i class="fa-solid fa-cart-plus"></i> Adicionar - R$ ${money(price)}`;
+}
+
+document.getElementById('pizzaNotes').addEventListener('input', e => {
+  pizzaBuilder.notes = e.target.value;
+});
+
+document.getElementById('addPizzaBtn').addEventListener('click', () => {
+  const price = calcPizzaPrice();
+  const flavorNames = pizzaBuilder.flavors.map(fid => PIZZAS.find(p=>p.id===fid).name).join(' + ');
+  cart.push({
+    uid: Date.now()+Math.random(),
+    type:'pizza', refId: pizzaBuilder.flavors.join('-'),
+    name: `Pizza ${SIZE_INFO[pizzaBuilder.size].label} - ${flavorNames}`,
+    icon:'🍕', price, qty:1, notes: pizzaBuilder.notes
+  });
+  updateCartUI();
+  document.getElementById('pizzaOverlay').classList.remove('show');
+  showToast('Pizza adicionada ao carrinho!');
+});
+
+/* ---------------- TOAST ---------------- */
+let toastTimeout;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------------- CHECKOUT FLOW ---------------- */
+let clientData = {name:'', phone:'', street:'', number:'', neighborhood:'', complement:'', changeFor:''};
+
+document.getElementById('viewCartBtn').addEventListener('click', () => {
+  checkoutStep = 0;
+  openCheckout();
+});
+document.getElementById('closeCheckoutModal').addEventListener('click', () => {
+  document.getElementById('checkoutOverlay').classList.remove('show');
+});
+
+function openCheckout(){
+  document.getElementById('checkoutOverlay').classList.add('show');
+  renderCheckoutStep();
+}
+
+function updateStepDots(){
+  document.querySelectorAll('#checkoutSteps .step-dot').forEach((d,i) => {
+    d.classList.toggle('active', i <= checkoutStep);
+  });
+  document.getElementById('checkoutSteps').style.display = checkoutStep <= 3 ? 'flex' : 'none';
+}
+
+function renderCheckoutStep(){
+  updateStepDots();
+  const body = document.getElementById('checkoutBody');
+  const title = document.getElementById('checkoutTitle');
+
+  if(checkoutStep === 0){
+    title.textContent = 'Seu Carrinho';
+    body.innerHTML = renderCartStep();
+  } else if(checkoutStep === 1){
+    title.textContent = 'Seus Dados';
+    body.innerHTML = renderDataStep();
+    attachDataStepEvents();
+  } else if(checkoutStep === 2){
+    title.textContent = 'Pagamento';
+    body.innerHTML = renderPaymentStep();
+    attachPaymentStepEvents();
+  } else if(checkoutStep === 3){
+    title.textContent = 'Finalizar Pedido';
+    body.innerHTML = renderFinalStep();
+  } else if(checkoutStep === 'status'){
+    title.textContent = 'Status do Pedido';
+    body.innerHTML = renderStatusScreen();
+  }
+}
+
+/* ---- Step 0: cart items ---- */
+function renderCartStep(){
+  if(cart.length === 0){
+    return `<div class="empty-state"><i class="fa-solid fa-cart-shopping"></i><p>Seu carrinho está vazio</p></div>`;
+  }
+  let html = '';
+  cart.forEach(item => {
+    html += `<div class="cart-item-row">
+      <div class="ci-icon">${item.icon}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-sub">${item.notes ? 'Obs: '+item.notes : 'R$ '+money(item.price)+' un.'}</div>
+      </div>
+      <div class="qty-ctrl">
+        <button onclick="changeQty('${item.uid}',-1)">-</button>
+        <span>${item.qty}</span>
+        <button onclick="changeQty('${item.uid}',1)">+</button>
+      </div>
+      <div class="ci-subtotal">R$ ${money(item.qty*item.price)}</div>
+    </div>`;
+  });
+  html += `<div class="summary-row total"><span>Subtotal</span><span>R$ ${money(cartSubtotal())}</span></div>`;
+  html += `<div class="fixed-bottom-btn"><button class="big-btn" onclick="goToStep(1)"><i class="fa-solid fa-arrow-right"></i> Continuar</button></div>`;
+  return html;
+}
+
+function changeQty(uid, delta){
+  const item = cart.find(i => i.uid == uid);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){
+    cart = cart.filter(i => i.uid != uid);
+  }
+  updateCartUI();
+  renderCheckoutStep();
+}
+
+function goToStep(step){
+  if(step === 1 && cart.length === 0){ return; }
+  checkoutStep = step;
+  renderCheckoutStep();
+}
+
+/* ---- Step 1: client data + delivery ---- */
+function renderDataStep(){
+  return `
+    <div class="field">
+      <label>Nome Completo</label>
+      <input type="text" id="inpName" value="${clientData.name}" placeholder="Seu nome">
+    </div>
+    <div class="field">
+      <label>Telefone / WhatsApp</label>
+      <input type="tel" id="inpPhone" value="${clientData.phone}" placeholder="(71) 90000-0000">
+    </div>
+    <label>Forma de Entrega</label>
+    <div class="delivery-choice">
+      <div class="opt ${deliveryType==='pickup'?'selected':''}" id="optPickup">
+        <i class="fa-solid fa-store"></i>
+        <div class="lbl">Retirar no Local</div>
+      </div>
+      <div class="opt ${deliveryType==='delivery'?'selected':''}" id="optDelivery">
+        <i class="fa-solid fa-motorcycle"></i>
+        <div class="lbl">Entrega</div>
+      </div>
+    </div>
+    <div id="addressFields" style="display:${deliveryType==='delivery'?'block':'none'}">
+      <button class="locate-btn" id="btnLocate"><i class="fa-solid fa-location-crosshairs"></i> Usar minha localização</button>
+      <div class="field">
+        <label>Rua</label>
+        <input type="text" id="inpStreet" value="${clientData.street}" placeholder="Nome da rua">
+      </div>
+      <div class="field">
+        <label>Número</label>
+        <input type="text" id="inpNumber" value="${clientData.number}" placeholder="Nº">
+      </div>
+      <div class="field">
+        <label>Bairro</label>
+        <input type="text" id="inpNeighborhood" value="${clientData.neighborhood}" placeholder="Seu bairro">
+      </div>
+      <div class="field">
+        <label>Complemento (opcional)</label>
+        <input type="text" id="inpComplement" value="${clientData.complement}" placeholder="Apto, referência...">
+      </div>
+      <div class="fee-info" id="feeInfo">${deliveryFee > 0 ? 'Taxa de entrega estimada: R$ '+money(deliveryFee) : 'Informe o bairro ou use sua localização para calcular a taxa'}</div>
+    </div>
+    <div class="fixed-bottom-btn">
+      <button class="big-btn" id="btnStep1Next"><i class="fa-solid fa-arrow-right"></i> Continuar</button>
+    </div>
+  `;
+}
+
+function haversineKm(lat1, lon1, lat2, lon2){
+  const R = 6371;
+  const dLat = (lat2-lat1) * Math.PI/180;
+  const dLon = (lon2-lon1) * Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  const c = 2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R*c;
+}
+
+function feeFromDistance(km){
+  if(km <= 2) return 3;
+  if(km <= 5) return 6;
+  if(km <= 8) return 9;
+  if(km <= 12) return 12;
+  return 15;
+}
+
+/* Fallback estimation by neighborhood name (rough distance heuristic) */
+const NEIGHBORHOOD_DISTANCE_TABLE = {
+  'centro':1.5, 'liberdade':3, 'brotas':4, 'itapua':7, 'itapuã':7,
+  'pituba':5, 'stella maris':10, 'cajazeiras':9, 'periperi':11, 'paripe':13
+};
+function estimateFeeByNeighborhood(name){
+  const key = name.trim().toLowerCase();
+  const km = NEIGHBORHOOD_DISTANCE_TABLE[key];
+  if(km !== undefined) return feeFromDistance(km);
+  return feeFromDistance(6); // taxa média padrão quando bairro desconhecido
+}
+
+function attachDataStepEvents(){
+  document.getElementById('inpName').addEventListener('input', e => clientData.name = e.target.value);
+  document.getElementById('inpPhone').addEventListener('input', e => clientData.phone = e.target.value);
+
+  document.getElementById('optPickup').addEventListener('click', () => {
+    deliveryType = 'pickup'; deliveryFee = 0; renderCheckoutStep();
+  });
+  document.getElementById('optDelivery').addEventListener('click', () => {
+    deliveryType = 'delivery'; renderCheckoutStep();
+  });
+
+  const streetEl = document.getElementById('inpStreet');
+  const numberEl = document.getElementById('inpNumber');
+  const neighEl = document.getElementById('inpNeighborhood');
+  const compEl = document.getElementById('inpComplement');
+  if(streetEl){
+    streetEl.addEventListener('input', e => clientData.street = e.target.value);
+    numberEl.addEventListener('input', e => clientData.number = e.target.value);
+    compEl.addEventListener('input', e => clientData.complement = e.target.value);
+    neighEl.addEventListener('input', e => clientData.neighborhood = e.target.value);
+    neighEl.addEventListener('blur', () => {
+      if(clientData.neighborhood && deliveryFee === 0){
+        deliveryFee = estimateFeeByNeighborhood(clientData.neighborhood);
+        const feeInfo = document.getElementById('feeInfo');
+        if(feeInfo) feeInfo.textContent = 'Taxa de entrega estimada: R$ ' + money(deliveryFee) + ' (por bairro)';
+      }
+    });
+  }
+
+  const btnLocate = document.getElementById('btnLocate');
+  if(btnLocate){
+    btnLocate.addEventListener('click', () => {
+      if(!navigator.geolocation){
+        showToast('Geolocalização não suportada neste navegador');
+        return;
+      }
+      btnLocate.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Calculando...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const km = haversineKm(pos.coords.latitude, pos.coords.longitude, STORE_REF_POINT.lat, STORE_REF_POINT.lng);
+        deliveryFee = feeFromDistance(km);
+        btnLocate.innerHTML = '<i class="fa-solid fa-check"></i> Localização usada (' + km.toFixed(1) + ' km)';
+        const feeInfo = document.getElementById('feeInfo');
+        if(feeInfo) feeInfo.textContent = 'Taxa de entrega: R$ ' + money(deliveryFee) + ' (' + km.toFixed(1) + ' km)';
+      }, () => {
+        btnLocate.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Usar minha localização';
+        showToast('Não foi possível obter sua localização. Informe o bairro.');
+      });
+    });
+  }
+
+  document.getElementById('btnStep1Next').addEventListener('click', () => {
+    if(!clientData.name || !clientData.phone){
+      showToast('Preencha nome e telefone');
+      return;
+    }
+    if(deliveryType === 'delivery' && (!clientData.street || !clientData.neighborhood)){
+      showToast('Preencha o endereço de entrega');
+      return;
+    }
+    goToStep(2);
+  });
+}
+
+/* ---- Step 2: payment ---- */
+function renderPaymentStep(){
+  return `
+    <div class="pay-option ${paymentMethod==='pix'?'selected':''}" data-method="pix">
+      <i class="fa-solid fa-qrcode"></i>
+      <div><div class="pname">PIX</div><div class="psub">Pagar agora via chave PIX</div></div>
+    </div>
+    <div class="pay-option ${paymentMethod==='card_online'?'selected':''}" data-method="card_online">
+      <i class="fa-solid fa-credit-card"></i>
+      <div><div class="pname">Cartão Online</div><div class="psub">+5% no crédito (+3% no débito)</div></div>
+    </div>
+    <div class="pay-option ${paymentMethod==='cash'?'selected':''}" data-method="cash">
+      <i class="fa-solid fa-money-bill-wave"></i>
+      <div><div class="pname">Dinheiro na Entrega</div><div class="psub">Pagamento na entrega/retirada</div></div>
+    </div>
+    <div class="pay-option ${paymentMethod==='card_delivery'?'selected':''}" data-method="card_delivery">
+      <i class="fa-solid fa-money-check-dollar"></i>
+      <div><div class="pname">Cartão na Entrega</div><div class="psub">Maquininha na entrega/retirada</div></div>
+    </div>
+    <div class="field" id="changeForField" style="display:${paymentMethod==='cash'?'block':'none'}">
+      <label>Troco para quanto? (opcional)</label>
+      <input type="text" id="inpChangeFor" value="${clientData.changeFor}" placeholder="Ex: R$ 50,00">
+    </div>
+    <div class="fixed-bottom-btn">
+      <button class="big-btn" id="btnStep2Next" ${paymentMethod?'':'disabled'}><i class="fa-solid fa-arrow-right"></i> Continuar</button>
+    </div>
+  `;
+}
+
+function attachPaymentStepEvents(){
+  document.querySelectorAll('.pay-option').forEach(el => {
+    el.addEventListener('click', () => {
+      paymentMethod = el.dataset.method;
+      renderCheckoutStep();
+    });
+  });
+  const changeInp = document.getElementById('inpChangeFor');
+  if(changeInp){
+    changeInp.addEventListener('input', e => clientData.changeFor = e.target.value);
+  }
+  const btn = document.getElementById('btnStep2Next');
+  if(btn){
+    btn.addEventListener('click', () => {
+      if(!paymentMethod) return;
+      goToStep(3);
+    });
+  }
+}
+
+/* ---- Step 3: final confirmation / pix / send ---- */
+function computeFinalTotal(){
+  let total = cartSubtotal() + (deliveryType==='delivery' ? deliveryFee : 0);
+  if(paymentMethod === 'card_online') total = total * 1.05;
+  return total;
+}
+
+function paymentLabel(){
+  return {
+    pix:'PIX', card_online:'Cartão Online', cash:'Dinheiro na Entrega', card_delivery:'Cartão na Entrega (Maquininha)'
+  }[paymentMethod] || '';
+}
+
+function renderFinalStep(){
+  const isOnline = paymentMethod === 'pix' || paymentMethod === 'card_online';
+  const total = computeFinalTotal();
+
+  let itemsHtml = cart.map(i => `<div class="summary-row"><span>${i.qty}x ${i.name}</span><span>R$ ${money(i.qty*i.price)}</span></div>`).join('');
+
+  let summary = `
+    ${itemsHtml}
+    <div class="summary-row"><span>Taxa de Entrega</span><span>${deliveryType==='delivery' ? 'R$ '+money(deliveryFee) : 'Grátis (Retirada)'}</span></div>
+    <div class="summary-row"><span>Pagamento</span><span>${paymentLabel()}</span></div>
+    <div class="summary-row total"><span>Total</span><span>R$ ${money(total)}</span></div>
+  `;
+
+  if(isOnline){
+    return `
+      ${summary}
+      <div class="pix-box">
+        <div style="font-size:.8rem;color:var(--text-light)">Chave PIX</div>
+        <div class="pix-key">${PIX_KEY}</div>
+        <div style="font-size:.85rem;margin-bottom:10px">Valor: <strong>R$ ${money(total)}</strong></div>
+        <button class="copy-btn" id="btnCopyPix"><i class="fa-regular fa-copy"></i> Copiar Chave</button>
+      </div>
+      <div class="field">
+        <label>Observações (opcional)</label>
+        <textarea id="finalNotes" placeholder="Alguma observação sobre o pedido?"></textarea>
+      </div>
+      <div class="send-btns">
+        <button class="btn btn-whats" id="btnSendWhats"><i class="fa-brands fa-whatsapp"></i> Enviar pedido + comprovante (WhatsApp)</button>
+        <button class="btn btn-telegram" id="btnSendTelegram"><i class="fa-brands fa-telegram"></i> Enviar pedido + comprovante (Telegram)</button>
+      </div>
+    `;
+  } else {
+    return `
+      ${summary}
+      <div class="field">
+        <label>Observações (opcional)</label>
+        <textarea id="finalNotes" placeholder="Alguma observação sobre o pedido?"></textarea>
+      </div>
+      <div class="send-btns">
+        <button class="btn btn-whats" id="btnSendWhats"><i class="fa-brands fa-whatsapp"></i> Enviar Pedido (WhatsApp)</button>
+        <button class="btn btn-telegram" id="btnSendTelegram"><i class="fa-brands fa-telegram"></i> Enviar Pedido (Telegram)</button>
+      </div>
+    `;
+  }
+}
+
+function attachFinalStepEvents(){
+  const copyBtn = document.getElementById('btnCopyPix');
+  if(copyBtn){
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(PIX_KEY.replace(/\s/g,''));
+      showToast('Chave PIX copiada!');
+    });
+  }
+  const whatsBtn = document.getElementById('btnSendWhats');
+  const telBtn = document.getElementById('btnSendTelegram');
+  if(whatsBtn) whatsBtn.addEventListener('click', () => sendOrder('whatsapp'));
+  if(telBtn) telBtn.addEventListener('click', () => sendOrder('telegram'));
+}
+
+function buildOrderMessage(){
+  orderNumber = Math.floor(1000 + Math.random()*9000);
+  const total = computeFinalTotal();
+  const notes = document.getElementById('finalNotes') ? document.getElementById('finalNotes').value : '';
+
+  let msg = `*NOVO PEDIDO #${orderNumber}*\n`;
+  msg += `*Pastel da Dalva*\n\n`;
+  msg += `*Cliente:* ${clientData.name}\n`;
+  msg += `*Telefone:* ${clientData.phone}\n\n`;
+  msg += `*Itens:*\n`;
+  cart.forEach(i => {
+    msg += `${i.qty}x ${i.name} - R$ ${money(i.qty*i.price)}${i.notes ? ' (Obs: '+i.notes+')' : ''}\n`;
+  });
+  msg += `\n`;
+  if(deliveryType === 'delivery'){
+    msg += `*Entrega:* ${clientData.street}, ${clientData.number} - ${clientData.neighborhood}${clientData.complement ? ' ('+clientData.complement+')' : ''}\n`;
+    msg += `*Taxa de Entrega:* R$ ${money(deliveryFee)}\n`;
+  } else {
+    msg += `*Retirada no Local*\n`;
+  }
+  msg += `*Pagamento:* ${paymentLabel()}\n`;
+  if(paymentMethod === 'cash' && clientData.changeFor){
+    msg += `*Troco para:* ${clientData.changeFor}\n`;
+  }
+  msg += `*Total: R$ ${money(total)}*\n`;
+  if(notes) msg += `\n*Obs:* ${notes}\n`;
+  return msg;
+}
+
+function sendOrder(channel){
+  const msg = buildOrderMessage();
+  const encoded = encodeURIComponent(msg);
+  if(channel === 'whatsapp'){
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+  } else {
+    window.open(`https://t.me/${TELEGRAM_USER}?text=${encoded}`, '_blank');
+  }
+  checkoutStep = 'status';
+  renderCheckoutStep();
+}
+
+/* ---- Status screen ---- */
+function renderStatusScreen(){
+  return `
+    <div class="status-screen">
+      <div class="big-check"><i class="fa-solid fa-circle-check"></i></div>
+      <h2>Pedido Enviado!</h2>
+      <div class="order-num">Pedido #${orderNumber}</div>
+      <div class="progress-track">
+        <div class="p-step done"><div class="p-dot"><i class="fa-solid fa-check"></i></div><span>Recebido</span></div>
+        <div class="p-step"><div class="p-dot">2</div><span>Preparando</span></div>
+        <div class="p-step"><div class="p-dot">3</div><span>Pronto</span></div>
+        <div class="p-step"><div class="p-dot">4</div><span>Entrega</span></div>
+      </div>
+      <p style="font-size:.8rem;color:var(--text-light);margin-bottom:20px">
+        Acompanhe seu pedido pelo WhatsApp. Assim que confirmarmos, seu pastel/pizza entra em preparo!
+      </p>
+      <button class="big-btn" id="btnNewOrder"><i class="fa-solid fa-rotate-left"></i> Novo Pedido</button>
+    </div>
+  `;
+}
+
+function resetOrder(){
+  cart = [];
+  clientData = {name:'', phone:'', street:'', number:'', neighborhood:'', complement:'', changeFor:''};
+  deliveryFee = 0;
+  deliveryType = 'pickup';
+  paymentMethod = null;
+  orderNumber = null;
+  checkoutStep = 0;
+  updateCartUI();
+  document.getElementById('checkoutOverlay').classList.remove('show');
+}
+
+/* Delegated event listener for dynamically rendered final-step buttons */
+document.getElementById('checkoutBody').addEventListener('click', e => {
+  if(e.target.id === 'btnNewOrder' || e.target.closest('#btnNewOrder')){
+    resetOrder();
+  }
+});
+
+/* Re-attach final step events whenever step 3 renders */
+const originalRenderCheckoutStep = renderCheckoutStep;
+renderCheckoutStep = function(){
+  originalRenderCheckoutStep();
+  if(checkoutStep === 3){ attachFinalStepEvents(); }
+};
+
+/* ---------------- INIT ---------------- */
+initTheme();
+updateStoreStatus();
+setInterval(updateStoreStatus, 60000);
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>

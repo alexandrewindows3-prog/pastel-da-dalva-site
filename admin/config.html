@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurações - Painel Admin | Pastel da Dalva</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">🥟 Pastel da Dalva</div>
+    <nav>
+      <a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="pedidos.html"><i class="fa-solid fa-receipt"></i> Pedidos</a>
+      <a href="cardapio.html"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+      <a href="cupons.html"><i class="fa-solid fa-tags"></i> Cupons</a>
+      <a href="historico.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+      <a href="config.html" class="active"><i class="fa-solid fa-gear"></i> Configurações</a>
+      <a href="#" id="logoutLink" style="margin-top:14px;color:var(--admin-danger);"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <h1 style="font-size:1.3rem;margin-bottom:16px;">Configurações</h1>
+
+    <div class="admin-card" style="margin-bottom:16px;">
+      <h3 style="font-size:.95rem;margin-bottom:10px;">Horário de Funcionamento</h3>
+      <!-- TODO: campos de horário de abertura/fechamento, salvos em `settings` -->
+      <p style="font-size:.82rem;color:var(--admin-text-light);">TODO: campos de horário (abertura/fechamento por dia da semana).</p>
+    </div>
+
+    <div class="admin-card" style="margin-bottom:16px;">
+      <h3 style="font-size:.95rem;margin-bottom:10px;">Taxas de Entrega por Distância</h3>
+      <!-- TODO: editar faixas de km -> valor de taxa (usadas também no site público) -->
+      <p style="font-size:.82rem;color:var(--admin-text-light);">TODO: editor de faixas de distância x taxa de entrega.</p>
+    </div>
+
+    <div class="admin-card" style="margin-bottom:16px;">
+      <h3 style="font-size:.95rem;margin-bottom:10px;">Tempo Estimado de Preparo</h3>
+      <p style="font-size:.82rem;color:var(--admin-text-light);">TODO: campo numérico (minutos), salvo em `settings`.</p>
+    </div>
+
+    <div class="admin-card" style="margin-bottom:16px;">
+      <h3 style="font-size:.95rem;margin-bottom:10px;">Dados de Contato</h3>
+      <p style="font-size:.82rem;color:var(--admin-text-light);">TODO: WhatsApp, telefone, PIX, redes sociais (usados no site público e nas mensagens).</p>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="font-size:.95rem;margin-bottom:10px;">Trocar Senha</h3>
+      <p style="font-size:.82rem;color:var(--admin-text-light);">TODO: formulário de troca de senha via supabase.auth.updateUser.</p>
+    </div>
+  </main>
+</div>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // TODO: guardPage();
+  // TODO: loadSettings(), saveSettings(data), changePassword(newPassword)
+  document.getElementById('logoutLink').addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
+</script>
+</body>
+</html>

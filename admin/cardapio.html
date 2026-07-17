@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio - Painel Admin | Pastel da Dalva</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">🥟 Pastel da Dalva</div>
+    <nav>
+      <a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="pedidos.html"><i class="fa-solid fa-receipt"></i> Pedidos</a>
+      <a href="cardapio.html" class="active"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+      <a href="cupons.html"><i class="fa-solid fa-tags"></i> Cupons</a>
+      <a href="historico.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+      <a href="config.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+      <a href="#" id="logoutLink" style="margin-top:14px;color:var(--admin-danger);"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h1 style="font-size:1.3rem;">Gestão de Cardápio</h1>
+      <button class="admin-btn"><i class="fa-solid fa-plus"></i> Novo Item</button>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <button class="admin-btn" data-tab="pasteis">Pastéis</button>
+      <button class="admin-btn secondary" data-tab="pizzas">Pizzas</button>
+    </div>
+
+    <!--
+      TODO: Pastéis
+      - listar produtos da tabela `products` (category = 'pastel')
+      - colunas: nome, preço, quantidade em estoque, status ativo/inativo (toggle)
+      - marcar "esgotado" automaticamente quando quantity chega a 0
+      - editar / remover produto
+      - adicionar novo pastel (nome, descrição, preço, ícone, quantidade)
+
+      TODO: Pizzas
+      - listar sabores (products, category = 'pizza') com prices_json {P,M,G,F}
+      - estoque de massa por tamanho (ex: settings ou tabela dedicada dough_stock)
+      - editar preços por tamanho
+      - adicionar/remover sabor
+    -->
+    <div class="admin-card">
+      <p style="font-size:.85rem;color:var(--admin-text-light);">
+        TODO: tabela de gestão de estoque e cardápio, conectada à tabela
+        <code>products</code> no Supabase, com edição inline e realtime.
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // TODO: guardPage();
+  // TODO: loadProducts(category), toggleActive(id), updateStock(id, qty), deleteProduct(id)
+  document.getElementById('logoutLink').addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
+</script>
+</body>
+</html>

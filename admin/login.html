@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Painel Admin | Pastel da Dalva</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<!-- TODO: incluir <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> antes dos scripts abaixo -->
+<div class="login-wrap">
+  <form class="login-box" id="loginForm">
+    <h1 style="font-size:1.2rem;margin-bottom:4px;color:var(--admin-red);">🥟 Pastel da Dalva</h1>
+    <p style="font-size:.8rem;color:var(--admin-text-light);margin-bottom:20px;">Painel Administrativo</p>
+
+    <label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:6px;">E-mail</label>
+    <input type="email" id="email" class="admin-input" placeholder="seuemail@exemplo.com" style="margin-bottom:14px;" required>
+
+    <label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:6px;">Senha</label>
+    <input type="password" id="password" class="admin-input" placeholder="••••••••" style="margin-bottom:18px;" required>
+
+    <button type="submit" class="admin-btn" style="width:100%;padding:11px;">Entrar</button>
+
+    <!-- TODO: exibir mensagens de erro de autenticação aqui -->
+    <p id="loginError" style="color:var(--admin-danger);font-size:.78rem;margin-top:12px;display:none;"></p>
+  </form>
+</div>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // TODO: substituir por chamada real assim que supabaseClient.js estiver configurado
+  document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+</script>
+</body>
+</html>

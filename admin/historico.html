@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histórico e Relatórios - Painel Admin | Pastel da Dalva</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">🥟 Pastel da Dalva</div>
+    <nav>
+      <a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="pedidos.html"><i class="fa-solid fa-receipt"></i> Pedidos</a>
+      <a href="cardapio.html"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+      <a href="cupons.html"><i class="fa-solid fa-tags"></i> Cupons</a>
+      <a href="historico.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+      <a href="config.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+      <a href="#" id="logoutLink" style="margin-top:14px;color:var(--admin-danger);"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+      <h1 style="font-size:1.3rem;">Histórico e Relatórios</h1>
+      <div style="display:flex;gap:8px;">
+        <select class="admin-input" style="width:150px;">
+          <option value="dia">Diário</option>
+          <option value="semana">Semanal</option>
+          <option value="mes">Mensal</option>
+        </select>
+        <button class="admin-btn secondary"><i class="fa-solid fa-file-csv"></i> Exportar CSV</button>
+      </div>
+    </div>
+
+    <!-- Cards de relatório -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;">
+      <div class="admin-card"><div style="font-size:.75rem;color:var(--admin-text-light);">Total de Pedidos</div><div style="font-size:1.4rem;font-weight:800;">--</div></div>
+      <div class="admin-card"><div style="font-size:.75rem;color:var(--admin-text-light);">Faturamento</div><div style="font-size:1.4rem;font-weight:800;">--</div></div>
+      <div class="admin-card"><div style="font-size:.75rem;color:var(--admin-text-light);">Ticket Médio</div><div style="font-size:1.4rem;font-weight:800;">--</div></div>
+    </div>
+
+    <!--
+      TODO: Ranking de itens mais vendidos, gráfico de formas de pagamento,
+      gráfico de horários de pico, e lista de pedidos com filtros (data, status,
+      forma de pagamento, busca por cliente).
+    -->
+    <div class="admin-card" style="margin-bottom:16px;">
+      <p style="font-size:.85rem;color:var(--admin-text-light);">
+        TODO: ranking de itens mais vendidos, formas de pagamento e horários de pico.
+      </p>
+    </div>
+
+    <div class="admin-card">
+      <p style="font-size:.85rem;color:var(--admin-text-light);">
+        TODO: lista de pedidos históricos (tabela <code>orders</code>) com filtros
+        e exportação para CSV.
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // TODO: guardPage();
+  // TODO: loadReport(period), exportCSV(), loadOrderHistory(filters)
+  document.getElementById('logoutLink').addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
+</script>
+</body>
+</html>

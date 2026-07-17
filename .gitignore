@@ -1,0 +1,32 @@
+# Dependências (caso algum tooling futuro seja adicionado)
+node_modules/
+package-lock.json
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Variáveis de ambiente / segredos
+.env
+.env.local
+.env.*.local
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build outputs (caso surjam no futuro)
+dist/
+build/
+.vercel/
+.netlify/

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Painel Admin | Pastel da Dalva</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">🥟 Pastel da Dalva</div>
+    <nav>
+      <a href="dashboard.html" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="pedidos.html"><i class="fa-solid fa-receipt"></i> Pedidos</a>
+      <a href="cardapio.html"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+      <a href="cupons.html"><i class="fa-solid fa-tags"></i> Cupons</a>
+      <a href="historico.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+      <a href="config.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+      <a href="#" id="logoutLink" style="margin-top:14px;color:var(--admin-danger);"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <h1 style="font-size:1.3rem;">Dashboard</h1>
+      <!-- Toggle loja aberta/fechada em tempo real -->
+      <div class="admin-card" style="display:flex;align-items:center;gap:10px;padding:10px 16px;">
+        <span style="font-size:.82rem;font-weight:600;">Loja Aberta</span>
+        <label style="position:relative;display:inline-block;width:42px;height:22px;">
+          <input type="checkbox" id="storeOpenToggle" checked style="opacity:0;width:0;height:0;">
+          <span style="position:absolute;inset:0;background:var(--admin-success);border-radius:22px;"></span>
+        </label>
+        <!-- TODO: ligar este toggle a settings.store_open no Supabase (update + realtime) -->
+      </div>
+    </div>
+
+    <!-- Resumo do dia -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px;">
+      <div class="admin-card">
+        <div style="font-size:.75rem;color:var(--admin-text-light);">Pedidos Hoje</div>
+        <div style="font-size:1.6rem;font-weight:800;" id="statTotalOrders">--</div>
+      </div>
+      <div class="admin-card">
+        <div style="font-size:.75rem;color:var(--admin-text-light);">Faturamento Hoje</div>
+        <div style="font-size:1.6rem;font-weight:800;" id="statRevenue">--</div>
+      </div>
+      <div class="admin-card">
+        <div style="font-size:.75rem;color:var(--admin-text-light);">Pendentes</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--admin-warning);" id="statPending">--</div>
+      </div>
+      <div class="admin-card">
+        <div style="font-size:.75rem;color:var(--admin-text-light);">Em Preparo</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--admin-red);" id="statPreparing">--</div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <p style="font-size:.85rem;color:var(--admin-text-light);">
+        <!-- TODO: substituir por gráfico/lista de pedidos recentes em tempo real -->
+        Painel em construção. Próximos passos: conectar Supabase Realtime para
+        popular estatísticas do dia e o toggle de loja aberta/fechada, e
+        adicionar alerta sonoro quando um novo pedido chegar.
+      </p>
+    </div>
+  </main>
+</div>
+
+<audio id="newOrderSound" preload="auto">
+  <!-- TODO: adicionar arquivo de som (ex: /admin/assets/notification.mp3) -->
+</audio>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // TODO: guardPage(); // descomentar quando auth estiver implementado
+  // TODO: carregar estatísticas do dia via supabase.from('orders').select(...)
+  // TODO: subscribeOrders(order => { tocar som + atualizar contadores });
+  document.getElementById('logoutLink').addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
+</script>
+</body>
+</html>

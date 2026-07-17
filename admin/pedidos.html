@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos (KDS) - Painel Admin | Pastel da Dalva</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">🥟 Pastel da Dalva</div>
+    <nav>
+      <a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="pedidos.html" class="active"><i class="fa-solid fa-receipt"></i> Pedidos</a>
+      <a href="cardapio.html"><i class="fa-solid fa-utensils"></i> Cardápio</a>
+      <a href="cupons.html"><i class="fa-solid fa-tags"></i> Cupons</a>
+      <a href="historico.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+      <a href="config.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+      <a href="#" id="logoutLink" style="margin-top:14px;color:var(--admin-danger);"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+      <h1 style="font-size:1.3rem;">Gestão de Pedidos (KDS)</h1>
+      <div style="display:flex;gap:8px;">
+        <input type="text" class="admin-input" placeholder="Buscar por nome/telefone/nº..." style="width:220px;">
+        <select class="admin-input" style="width:160px;">
+          <option value="">Todos os status</option>
+          <option value="novo">Novo</option>
+          <option value="preparo">Em Preparo</option>
+          <option value="pronto">Pronto</option>
+          <option value="saiu">Saiu p/ Entrega</option>
+          <option value="concluido">Concluído</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+    </div>
+
+    <!--
+      TODO: fluxo completo de status de pedido:
+      Novo -> Aceitar/Recusar -> Em Preparo -> Pronto -> Saiu p/ Entrega -> Concluído
+      (ou Cancelado com motivo, devolvendo estoque)
+
+      Cada card de pedido deve exibir:
+      - número do pedido, timer (fica vermelho após 5 min sem ação)
+      - nome e telefone (clicável -> tel:/wa.me)
+      - itens com observações
+      - tipo de entrega/endereço
+      - forma e status de pagamento (verificação manual antes de aceitar se pix/cartão online)
+      - valor total
+      - botões de ação conforme o status atual
+      - botão "Imprimir Comanda"
+    -->
+    <div id="ordersBoard" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+      <div class="admin-card">
+        <p style="font-size:.85rem;color:var(--admin-text-light);">
+          TODO: renderizar cards de pedidos aqui, alimentados por Supabase Realtime
+          (tabela <code>orders</code>, canal <code>postgres_changes</code>).
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // TODO: guardPage();
+  // TODO: função renderOrderCard(order) -> monta HTML do card com botões de ação
+  // TODO: função updateOrderStatus(orderId, newStatus)
+  // TODO: função cancelOrder(orderId, reason) -> devolve estoque dos itens
+  // TODO: função markAsPaid(orderId) -> verificação manual de pagamento pix/cartão online
+  // TODO: subscribeOrders(...) para atualizar o board em tempo real
+  document.getElementById('logoutLink').addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
+</script>
+</body>
+</html>
